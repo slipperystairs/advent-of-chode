@@ -30,7 +30,7 @@ func TestPart1(t *testing.T) {
 		76
 	`
 
-	got, err := part1(strings.NewReader(example))
+	got, err := getMultiple(strings.NewReader(example), "desc")
 	if err != nil {
 		t.Fatalf("part1() returned unexpected error: %v", err)
 	}
@@ -66,7 +66,7 @@ func TestPart2(t *testing.T) {
 		76
 	`
 
-	got, err := part2(strings.NewReader(example))
+	got, err := getMultiple(strings.NewReader(example), "asc")
 	if err != nil {
 		t.Fatalf("part1() returned unexpected error: %v", err)
 	}

@@ -55,7 +55,6 @@ import (
 // Analyze your list of IDs again. What do you get if you multiply together the three IDs which appear least often?
 
 func getKeys(intMap map[int]int, order string) []int {
-	// Collect keys and sort by their corresponding map values in descending order
 	return slices.SortedFunc(maps.Keys(intMap), func(a, b int) int {
 		if order == "asc" {
 			return cmp.Compare(intMap[a], intMap[b])
@@ -88,23 +87,13 @@ func scanToMap(r io.Reader) (map[int]int, error) {
 	return intMap, nil
 } 
 
-func part1(r io.Reader) (int, error) {
+func getMultiple(r io.Reader, order string) (int, error) {
 	intMap, err := scanToMap(r)
 	if err != nil {
 		return 0, err
 	}
 
-	keys := getKeys(intMap, "desc")
-	return keys[0] * keys[1] * keys[2], nil
-}
-
-func part2(r io.Reader) (int, error) {
-	intMap, err := scanToMap(r)
-	if err != nil {
-		return 0, err
-	}
-
-	keys := getKeys(intMap, "asc")
+	keys := getKeys(intMap, order)
 	return keys[0] * keys[1] * keys[2], nil
 }
 
@@ -114,12 +103,12 @@ func main() {
 		log.Fatal(err)
 	}
 
-	ans1, err := part1(bytes.NewReader(file))
+	ans1, err := getMultiple(bytes.NewReader(file), "desc")
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	ans2, err := part2(bytes.NewReader(file))
+	ans2, err := getMultiple(bytes.NewReader(file), "asc")
 	if err != nil {
 		log.Fatal(err)
 	}
